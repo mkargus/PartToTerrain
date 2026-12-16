@@ -14,15 +14,24 @@ local ScrollingFrame = require(Components.ScrollingFrame)
 
 local SettingsToggleItem = require(script.SettingsToggleItem)
 
-local function SettingsPanel()
+type Props = {
+  LayoutOrder: number?,
+}
+
+local function SettingsPanel(props: Props)
   local theme = useTheme()
   local nextOrder = createNextOrder()
 
   return React.createElement(ScrollingFrame, {
     AutomaticCanvasSize = Enum.AutomaticSize.Y,
+    LayoutOrder = props.LayoutOrder,
     ScrollingDirection = Enum.ScrollingDirection.Y,
     Size = UDim2.fromScale(1, 1),
   }, {
+    UIFlexItem = React.createElement('UIFlexItem', {
+      FlexMode = Enum.UIFlexMode.Fill,
+    }),
+
     UIListLayout = React.createElement('UIListLayout', {
       FillDirection = Enum.FillDirection.Vertical,
       HorizontalAlignment = Enum.HorizontalAlignment.Center,

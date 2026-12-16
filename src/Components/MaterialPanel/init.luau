@@ -12,7 +12,11 @@ local Search = require(Plugin.Components.Search)
 local useStore = require(Plugin.Hooks.useStore)
 local useTheme = require(Plugin.Contexts.StudioTheme).useTheme
 
-local function MaterialPanel()
+type Props = {
+  LayoutOrder: number?,
+}
+
+local function MaterialPanel(props: Props)
   local theme = useTheme()
   local currentMaterial: Enum.Material, setCurrentMaterial = useStore('Material')
   local searchTerm, setSearchTerm = useStore('SearchTerm')
@@ -31,11 +35,11 @@ local function MaterialPanel()
   end, { searchTerm })
 
   local items = React.useMemo(function()
-    local assetsToDisplay: { [string]: React.ReactNode } = {}
+    local elements: { [string]: React.ReactNode } = {}
 
     for _, material in filteredMaterials do
-      assetsToDisplay[material.Name] = React.createElement(MaterialGridItem, {
-        MaterialName = Localization(`Materials.'{material.Name}`),
+      elements[material.Name] = React.createElement(MaterialGridItem, {
+        MaterialName = Localization(`Materials.{material.Name}`),
         Material = material,
         Color = Constants.MATERIAL_COLORS[material],
         IsSelected = currentMaterial == material,
@@ -45,12 +49,20 @@ local function MaterialPanel()
       })
     end
 
-    return assetsToDisplay
+    return elements
   end, { currentMaterial, filteredMaterials } :: { unknown })
 
   local hasAssets = #filteredMaterials ~= 0
 
-  return React.createElement(React.Fragment, nil, {
+  return React.createElement('Frame', {
+    BackgroundTransparency = 1,
+    LayoutOrder = props.LayoutOrder,
+    Size = UDim2.fromScale(1, 0),
+  }, {
+    UIFlexItem = React.createElement('UIFlexItem', {
+      FlexMode = Enum.UIFlexMode.Fill,
+    }),
+
     UIListLayout = React.createElement('UIListLayout', {
       SortOrder = Enum.SortOrder.LayoutOrder,
     }),

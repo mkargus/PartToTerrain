@@ -2,6 +2,7 @@ local Plugin = script.Parent.Parent
 
 local React = require(Plugin.Packages.React)
 
+local createNextOrder = require(Plugin.Util.createNextOrder)
 local Localization = require(Plugin.Util.Localization)
 
 local TabSet = require(Plugin.Components.TabSet)
@@ -15,21 +16,9 @@ local useStore = require(Plugin.Hooks.useStore)
 local useTheme = require(Plugin.Contexts.StudioTheme).useTheme
 
 local function App()
+  local nextOrder = createNextOrder()
   local theme = useTheme()
   local selectedPanel: string, setSelectedPanel = useStore('Panel')
-
-  local panelElement = React.useMemo(function()
-    if selectedPanel == 'Materials' then
-      return React.createElement(MaterialPanel)
-    elseif selectedPanel == 'Settings' then
-      return React.createElement(SettingsPanel)
-    else
-      return React.createElement('TextLabel', {
-        Size = UDim2.fromScale(1, 1),
-        Text = "You shouldn't be able to see this.",
-      })
-    end
-  end, { selectedPanel })
 
   return React.createElement('Frame', {
     BackgroundColor3 = theme:GetColor(Enum.StudioStyleGuideColor.MainBackground),
@@ -45,7 +34,7 @@ local function App()
     Navbar = React.createElement(TabSet, {
       AutomaticSize = Enum.AutomaticSize.Y,
       SelectedTab = selectedPanel,
-      LayoutOrder = 2,
+      LayoutOrder = nextOrder(),
       Size = UDim2.fromScale(1, 0),
       Tabs = {
         { Key = 'Materials', Icon = 'rbxassetid://5741677639', Text = Localization('Button.Materials') },
@@ -56,15 +45,12 @@ local function App()
       end,
     }),
 
-    Body = React.createElement('Frame', {
-      BackgroundTransparency = 1,
-      LayoutOrder = 3,
-      Size = UDim2.fromScale(1, 1),
-    }, {
-      UIFlexItem = React.createElement('UIFlexItem', {
-        FlexMode = Enum.UIFlexMode.Fill,
-      }),
-      PanelContent = React.createElement(React.Fragment, nil, panelElement),
+    Materials = selectedPanel == 'Materials' and React.createElement(MaterialPanel, {
+      LayoutOrder = nextOrder(),
+    }),
+
+    Settings = selectedPanel == 'Settings' and React.createElement(SettingsPanel, {
+      LayoutOrder = nextOrder(),
     }),
   })
 end
