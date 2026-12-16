@@ -17,6 +17,7 @@ local TerrainUtil = require(Util.TerrainUtil)
 local Components = Plugin.Components
 local App = require(Components.App)
 local Outline = require(Components.Outline)
+local Tooltip = require(Components.Tooltip)
 local StudioWidget = require(Components.StudioWidget)
 
 local ERROR_CODE_MESSAGES = {
@@ -154,6 +155,8 @@ function PluginApp:render()
       PluginMouse = self.pluginMouse,
       RaycastParams = raycastParams,
     }),
+
+    TooltipContainer = React.createElement(Tooltip.Container),
   })
 end
 

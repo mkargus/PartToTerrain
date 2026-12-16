@@ -4,7 +4,6 @@ local React = require(Plugin.Packages.React)
 
 local Localization = require(Plugin.Util.Localization)
 
-local Tooltip = require(Plugin.Components.Tooltip)
 local TabSet = require(Plugin.Components.TabSet)
 local UpdateNotice = require(Plugin.Components.UpdateNotice)
 
@@ -37,42 +36,35 @@ local function App()
     BorderSizePixel = 0,
     Size = UDim2.fromScale(1, 1),
   }, {
-    TooltipContainer = React.createElement(Tooltip.Container),
+    UIListLayout = React.createElement('UIListLayout', {
+      SortOrder = Enum.SortOrder.LayoutOrder,
+    }),
 
-    Content = React.createElement('Frame', {
+    UpdateNotice = React.createElement(UpdateNotice),
+
+    Navbar = React.createElement(TabSet, {
+      AutomaticSize = Enum.AutomaticSize.Y,
+      SelectedTab = selectedPanel,
+      LayoutOrder = 2,
+      Size = UDim2.fromScale(1, 0),
+      Tabs = {
+        { Key = 'Materials', Icon = 'rbxassetid://5741677639', Text = Localization('Button.Materials') },
+        { Key = 'Settings', Icon = 'rbxassetid://5747147099', Text = Localization('Button.Settings') },
+      },
+      OnTabSelected = function(tabName)
+        setSelectedPanel(tabName)
+      end,
+    }),
+
+    Body = React.createElement('Frame', {
       BackgroundTransparency = 1,
+      LayoutOrder = 3,
       Size = UDim2.fromScale(1, 1),
     }, {
-      UIListLayout = React.createElement('UIListLayout', {
-        SortOrder = Enum.SortOrder.LayoutOrder,
+      UIFlexItem = React.createElement('UIFlexItem', {
+        FlexMode = Enum.UIFlexMode.Fill,
       }),
-
-      UpdateNotice = React.createElement(UpdateNotice),
-
-      Navbar = React.createElement(TabSet, {
-        AutomaticSize = Enum.AutomaticSize.Y,
-        SelectedTab = selectedPanel,
-        LayoutOrder = 2,
-        Size = UDim2.fromScale(1, 0),
-        Tabs = {
-          { Key = 'Materials', Icon = 'rbxassetid://5741677639', Text = Localization('Button.Materials') },
-          { Key = 'Settings', Icon = 'rbxassetid://5747147099', Text = Localization('Button.Settings') },
-        },
-        OnTabSelected = function(tabName)
-          setSelectedPanel(tabName)
-        end,
-      }),
-
-      Body = React.createElement('Frame', {
-        BackgroundTransparency = 1,
-        LayoutOrder = 3,
-        Size = UDim2.fromScale(1, 1),
-      }, {
-        UIFlexItem = React.createElement('UIFlexItem', {
-          FlexMode = Enum.UIFlexMode.Fill,
-        }),
-        PanelContent = React.createElement(React.Fragment, nil, panelElement),
-      }),
+      PanelContent = React.createElement(React.Fragment, nil, panelElement),
     }),
   })
 end
