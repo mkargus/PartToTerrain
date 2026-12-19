@@ -81,9 +81,9 @@ local function Outline(props: OutlineProps)
   local lastDispatchedPart = React.useRef(nil :: BasePart?)
 
   useEventConnection(mouse.Move, function()
-    local camera = workspace.CurrentCamera.CFrame
-    local ray = mouse.UnitRay
-    local results = workspace:Raycast(camera.Position, ray.Direction * Constants.RAYCAST_LENGTH, props.RaycastParams)
+    local origin = mouse.Origin.Position
+    local dir = mouse.UnitRay.Direction
+    local results = workspace:Raycast(origin, dir * Constants.RAYCAST_LENGTH, props.RaycastParams)
 
     local hitPart = nil
     if results and not results.Instance:IsA('Terrain') then

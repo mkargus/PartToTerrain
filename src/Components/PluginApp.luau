@@ -75,20 +75,21 @@ function PluginApp:init()
   self.pluginMouse = self.plugin:GetMouse()
 
   self.PluginMouseClickConnection = self.pluginMouse.Button1Down:Connect(function()
-    local cameraPos = workspace.CurrentCamera.CFrame.Position
-    local dir = self.pluginMouse.UnitRay.Direction
-    local RaycastResults = workspace:Raycast(cameraPos, dir * Constants.RAYCAST_LENGTH, raycastParams)
+    local mouse: PluginMouse = self.pluginMouse
+    local origin = mouse.Origin.Position
+    local dir = mouse.UnitRay.Direction
+    local results = workspace:Raycast(origin, dir * Constants.RAYCAST_LENGTH, raycastParams)
 
-    if not RaycastResults then
+    if not results then
       return
     end
 
-    local obj = RaycastResults.Instance
+    local obj = results.Instance
 
     -- Adds in Terrain Editor's shortcut to select material.
     if UserInputService:IsKeyDown(Enum.KeyCode.LeftAlt) or UserInputService:IsKeyDown(Enum.KeyCode.RightAlt) then
       if obj:IsA('Terrain') then
-        Store:Set('Material', RaycastResults.Material)
+        Store:Set('Material', results.Material)
       end
       return
     end
@@ -106,8 +107,8 @@ function PluginApp:init()
     local preserveTerrain = Settings:Get('PreserveTerrain')
 
     local chRecording = ChangeHistoryService:TryBeginRecording('PartToTerrain')
-
     local success, errorCode = TerrainUtil:ConvertToTerrain(shape, material, cframe, size, preserveTerrain)
+
     if success then
       if Settings:Get('DeletePart') then
         obj.Parent = nil
