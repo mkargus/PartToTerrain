@@ -45,7 +45,7 @@ local MESH_TYPE_MAP = {
 local PART_SHAPE_MAP = {
   [Enum.PartType.Cylinder] = TerrainShape.CylinderRotate,
   [Enum.PartType.Ball] = TerrainShape.Ball,
-  [Enum.PartType.Wedge] = TerrainShape.Ball,
+  [Enum.PartType.Wedge] = TerrainShape.Wedge,
 }
 
 --[[
