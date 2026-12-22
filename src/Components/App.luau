@@ -32,10 +32,8 @@ local function App()
     UpdateNotice = React.createElement(UpdateNotice),
 
     Navbar = React.createElement(TabSet, {
-      AutomaticSize = Enum.AutomaticSize.Y,
       SelectedTab = selectedPanel,
       LayoutOrder = nextOrder(),
-      Size = UDim2.fromScale(1, 0),
       Tabs = {
         { Key = 'Materials', Icon = 'rbxassetid://5741677639', Text = Localization('Button.Materials') },
         { Key = 'Settings', Icon = 'rbxassetid://5747147099', Text = Localization('Button.Settings') },

@@ -2,13 +2,10 @@ local Plugin = script.Parent.Parent
 
 local React = require(Plugin.Packages.React)
 
-local Tooltip = require(Plugin.Components.Tooltip)
-
 local useTheme = require(Plugin.Contexts.StudioTheme).useTheme
 
 type Props = {
   Disabled: boolean?,
-  DisplayText: boolean?,
   Icon: string?,
   LayoutOrder: number?,
   Selected: boolean?,
@@ -19,14 +16,10 @@ type Props = {
 
 local function Tab(props: Props)
   local theme = useTheme()
-  local isHover, setHover = React.useState(false)
+  local guiState, setGuiState = React.useState(Enum.GuiState.Idle)
 
-  local onMouseEnter = React.useCallback(function()
-    setHover(true)
-  end, {})
-
-  local onMouseLeave = React.useCallback(function()
-    setHover(false)
+  local onGuiState = React.useCallback(function(rbx: ImageButton)
+    setGuiState(rbx.GuiState)
   end, {})
 
   local onClick = React.useCallback(function()
@@ -36,42 +29,37 @@ local function Tab(props: Props)
   end, { props.OnClick, props.Disabled } :: { unknown })
 
   local iconSize = 20
-  if not props.DisplayText then
-    iconSize = 24
-  end
-
-  local font = Enum.Font.BuilderSans
   local textColor = Enum.StudioStyleGuideColor.MainText
-  local borderColor = Enum.StudioStyleGuideColor.Border
 
   local modifier = Enum.StudioStyleGuideModifier.Default
   if props.Disabled then
     modifier = Enum.StudioStyleGuideModifier.Disabled
   elseif props.Selected then
     modifier = Enum.StudioStyleGuideModifier.Selected
-    font = Enum.Font.BuilderSansBold
     if theme.Name == 'Light' then
       textColor = Enum.StudioStyleGuideColor.BrightText
     end
-  elseif isHover then
+  elseif guiState == Enum.GuiState.Press then
+    modifier = Enum.StudioStyleGuideModifier.Pressed
+  elseif guiState == Enum.GuiState.Hover then
     modifier = Enum.StudioStyleGuideModifier.Hover
   end
 
   return React.createElement('ImageButton', {
     AutoButtonColor = false,
-    AutomaticSize = Enum.AutomaticSize.Y,
+    AutomaticSize = Enum.AutomaticSize.XY,
     BackgroundColor3 = theme:GetColor(Enum.StudioStyleGuideColor.RibbonTab, modifier),
     BorderSizePixel = 0,
     LayoutOrder = props.LayoutOrder,
+    Interactable = not props.Disabled,
     [React.Event.MouseButton1Click] = onClick,
-    [React.Event.MouseEnter] = onMouseEnter,
-    [React.Event.MouseLeave] = onMouseLeave,
+    [React.Change.GuiState] = onGuiState,
   }, {
     UIPadding = React.createElement('UIPadding', {
-      PaddingBottom = UDim.new(0, 3),
-      PaddingLeft = UDim.new(0, 3),
-      PaddingRight = UDim.new(0, 3),
-      PaddingTop = UDim.new(0, 3),
+      PaddingBottom = UDim.new(0, 4),
+      PaddingLeft = UDim.new(0, 8),
+      PaddingRight = UDim.new(0, 8),
+      PaddingTop = UDim.new(0, 4),
     }),
 
     UIFlexItem = React.createElement('UIFlexItem', {
@@ -82,55 +70,12 @@ local function Tab(props: Props)
     UIListLayout = React.createElement('UIListLayout', {
       FillDirection = Enum.FillDirection.Horizontal,
       HorizontalAlignment = Enum.HorizontalAlignment.Center,
-      Padding = UDim.new(0, 6),
+      Padding = UDim.new(0, 4),
       SortOrder = Enum.SortOrder.LayoutOrder,
       VerticalAlignment = Enum.VerticalAlignment.Center,
     }),
 
-    Borders = React.createElement('Folder', nil, {
-      Tooltip = not props.DisplayText and React.createElement(Tooltip.Trigger, {
-        Text = props.Text,
-      }),
-
-      Selected = props.Selected and React.createElement('Frame', {
-        AnchorPoint = Vector2.one,
-        BackgroundTransparency = 1,
-        Position = UDim2.new(1, 3, 1, 3),
-        Size = UDim2.new(1, 6, 1, 6),
-      }, {
-        Top = React.createElement('Frame', {
-          BackgroundColor3 = theme:GetColor(Enum.StudioStyleGuideColor.LinkText),
-          BorderSizePixel = 0,
-          Size = UDim2.new(1, 0, 0, 2),
-        }),
-
-        Right = React.createElement('Frame', {
-          AnchorPoint = Vector2.one,
-          BackgroundColor3 = theme:GetColor(borderColor),
-          BorderSizePixel = 0,
-          Position = UDim2.fromScale(1, 1),
-          Size = UDim2.new(0, 1, 1, -2),
-        }),
-
-        Left = React.createElement('Frame', {
-          AnchorPoint = Vector2.yAxis,
-          BackgroundColor3 = theme:GetColor(borderColor),
-          BorderSizePixel = 0,
-          Position = UDim2.fromScale(0, 1),
-          Size = UDim2.new(0, 1, 1, -2),
-        }),
-      }),
-
-      Bottom = not props.Selected and React.createElement('Frame', {
-        AnchorPoint = Vector2.yAxis,
-        BackgroundColor3 = theme:GetColor(borderColor),
-        BorderSizePixel = 0,
-        Position = UDim2.new(0, -3, 1, 3),
-        Size = UDim2.new(1, 6, 0, 1),
-      }),
-    }),
-
-    ImageLabel = React.createElement('ImageLabel', {
+    Icon = props.Icon and React.createElement('ImageLabel', {
       BackgroundTransparency = 1,
       Image = props.Icon,
       ImageColor3 = theme:GetColor(textColor, modifier),
@@ -138,10 +83,10 @@ local function Tab(props: Props)
       Size = UDim2.fromOffset(iconSize, iconSize),
     }),
 
-    TextLabel = props.DisplayText and React.createElement('TextLabel', {
+    TextLabel = React.createElement('TextLabel', {
       AutomaticSize = Enum.AutomaticSize.X,
       BackgroundTransparency = 1,
-      FontFace = Font.fromEnum(font),
+      FontFace = Font.fromEnum(Enum.Font.BuilderSansBold),
       LayoutOrder = 2,
       Size = UDim2.fromOffset(0, 24),
       Text = props.Text,
