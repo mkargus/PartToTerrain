@@ -27,8 +27,9 @@ function TerrainUtil:IsConvertibleToTerrain(instance: Instance): boolean
     return false
   end
 
-  -- Block attepments against NPCs.
-  if instance.Parent and instance.Parent:IsA('Model') and instance.Parent:FindFirstChildOfClass('Humanoid') then
+  -- Block attempts against NPCs / Characters.
+  local model = instance:FindFirstAncestorOfClass('Model')
+  if model and model:FindFirstChildOfClass('Humanoid') then
     return false
   end
 
