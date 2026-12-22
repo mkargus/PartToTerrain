@@ -11,8 +11,9 @@ local Constants = require(Util.Constants)
 local Localization = require(Util.Localization)
 local Settings = require(Util.Settings)
 local Store = require(Util.Store)
-local TerrainEnum = require(Util.TerrainEnum)
 local TerrainUtil = require(Util.TerrainUtil)
+
+local ConvertError = require(Plugin.Enums.ConvertError)
 
 local Components = Plugin.Components
 local App = require(Components.App)
@@ -21,10 +22,10 @@ local Tooltip = require(Components.Tooltip)
 local StudioWidget = require(Components.StudioWidget)
 
 local ERROR_CODE_MESSAGES = {
-  [TerrainEnum.ConvertError.RegionTooLarge] = Localization('ErrorCode.RegionTooLarge'),
-  [TerrainEnum.ConvertError.UnknownShape] = Localization('ErrorCode.UnknownShape'),
-  [TerrainEnum.ConvertError.InvalidSize] = Localization('ErrorCode.InvalidSize'),
-  [TerrainEnum.ConvertError.UnknownError] = Localization('ErrorCode.UnknownError'),
+  [ConvertError.RegionTooLarge] = Localization('ErrorCode.RegionTooLarge'),
+  [ConvertError.UnknownShape] = Localization('ErrorCode.UnknownShape'),
+  [ConvertError.InvalidSize] = Localization('ErrorCode.InvalidSize'),
+  [ConvertError.UnknownError] = Localization('ErrorCode.UnknownError'),
 }
 
 local raycastParams = RaycastParams.new()

@@ -8,8 +8,9 @@ local ReactRoblox = require(Plugin.Packages.ReactRoblox)
 local Util = Plugin.Util
 local Constants = require(Util.Constants)
 local Settings = require(Util.Settings)
-local TerrainEnum = require(Util.TerrainEnum)
 local TerrainUtil = require(Util.TerrainUtil)
+
+local TerrainShape = require(Plugin.Enums.TerrainShape)
 
 local useEventConnection = require(Plugin.Hooks.useEventConnection)
 
@@ -51,24 +52,20 @@ local function CreateOutline(part: BasePart, color: Color3): (string, { any })
     ZIndex = 1,
   }
 
-  if shape == TerrainEnum.Shape.Block or shape == TerrainEnum.Shape.Wedge then
-    props.Size = size
-    return 'BoxHandleAdornment', props
-  elseif shape == TerrainEnum.Shape.Ball then
+  if shape == TerrainShape.Ball then
     props.Radius = math.min(size.X, size.Y, size.Z) / 2
     return 'SphereHandleAdornment', props
-  elseif shape == TerrainEnum.Shape.Cylinder then
+  elseif shape == TerrainShape.Cylinder then
     props.CFrame = CFrame.Angles(math.rad(90), 0, 0)
     props.Height = size.Y
     props.Radius = math.min(size.X, size.Z) / 2
     return 'CylinderHandleAdornment', props
-  elseif shape == TerrainEnum.Shape.CylinderRotate then
+  elseif shape == TerrainShape.CylinderRotate then
     props.CFrame = CFrame.Angles(0, math.rad(90), 0)
     props.Height = size.X
     props.Radius = math.min(size.Y, size.Z) / 2
     return 'CylinderHandleAdornment', props
   else
-    warn('Unknown Shape outline requested. Returning Block shape.')
     props.Size = size
     return 'BoxHandleAdornment', props
   end

@@ -1,8 +1,10 @@
 local TerrainConverter = require(script.Parent.TerrainConverter)
-local TerrainEnum = require(script.Parent.TerrainEnum)
 
-local TerrainShape = TerrainEnum.Shape
-local ConvertError = TerrainEnum.ConvertError
+local TerrainShape = require(script.Parent.Parent.Enums.TerrainShape)
+type TerrainShape = TerrainShape.TerrainShape
+
+local ConvertError = require(script.Parent.Parent.Enums.ConvertError)
+type ConvertError = ConvertError.ConvertError
 
 local TerrainUtil = {}
 
@@ -49,7 +51,7 @@ local PART_SHAPE_MAP = {
 --[[
   Returns info about the part such as what shape it is, cframe and size.
 ]]
-function TerrainUtil:GetPartInfo(part: BasePart): (string, CFrame, Vector3)
+function TerrainUtil:GetPartInfo(part: BasePart): (TerrainShape, CFrame, Vector3)
   local shape = TerrainShape.Block
   local cframe = part.CFrame
   local size = part.Size
@@ -74,12 +76,12 @@ function TerrainUtil:GetPartInfo(part: BasePart): (string, CFrame, Vector3)
 end
 
 function TerrainUtil:ConvertToTerrain(
-  shape: string,
+  shape: TerrainShape,
   material: Enum.Material,
   cframe: CFrame,
   size: Vector3,
   preserveTerrain: boolean?
-): (boolean, string?)
+): (boolean, ConvertError?)
   if size.X <= 0 or size.Y <= 0 or size.Z <= 0 then
     return false, ConvertError.InvalidSize
   end
@@ -106,7 +108,7 @@ function TerrainUtil:ConvertToTerrain(
     end
 
     return nil
-  end, function(err)
+  end, function(err): ConvertError
     if string.find(err, 'too large') then
       return ConvertError.RegionTooLarge
     end
