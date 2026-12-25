@@ -2,7 +2,21 @@
 local Constants = require(script.Parent.Constants)
 local GetAABBRegion = require(script.Parent.GetAABBRegion)
 
+-- These types are workarounds as studio and luau-lsp doesn't have correct types for them.
+type VoxelChannel = 'SolidMaterial' | 'SolidMaterialIndex' | 'SolidOccupancy' | 'LiquidOccupancy'
+type VoxelChannelData<T> = { { { T } } }
+
+-- All expect for Size can be nil but it causes makes alot of type error noise, so just leave them like this.
+type ReadVoxelChannelData = {
+  SolidMaterial: VoxelChannelData<Enum.Material>,
+  SolidMaterialIndex: VoxelChannelData<number>,
+  SolidOccupancy: VoxelChannelData<number>,
+  LiquidOccupancy: VoxelChannelData<number>,
+  Size: Vector3,
+}
+
 local RESOLUTION = Constants.VOXEL_RESOLUTION
+local CHANNELS: { VoxelChannel } = { 'SolidMaterial', 'SolidOccupancy', 'LiquidOccupancy' }
 
 local TerrainConverter = {}
 
@@ -15,8 +29,13 @@ local function processVoxels(
   local region = GetAABBRegion(cframe, size)
   local regionMin = region.CFrame.Position - region.Size / 2
 
-  local materialVoxels, occupancyVoxels = workspace.Terrain:ReadVoxels(region, RESOLUTION)
-  local regionSize = materialVoxels.Size
+  local channels: ReadVoxelChannelData = workspace.Terrain:ReadVoxelChannels(region, RESOLUTION, CHANNELS)
+  local matVoxels = channels.SolidMaterial
+  local occVoxels = channels.SolidOccupancy
+  local liquidVoxels = channels.LiquidOccupancy
+  local regionSize = channels.Size
+
+  local isWater = material == Enum.Material.Water
 
   for x = 1, regionSize.X do
     local cellX = regionMin.X + (x - 0.5) * RESOLUTION
@@ -33,21 +52,31 @@ local function processVoxels(
           continue
         end
 
-        local cellMaterial = materialVoxels[x][y][z]
-        local cellOccupancy = occupancyVoxels[x][y][z]
+        if isWater then
+          if targetOcc > liquidVoxels[x][y][z] then
+            liquidVoxels[x][y][z] = targetOcc
+          end
+        else
+          local cellMaterial = matVoxels[x][y][z]
+          local cellOccupancy = occVoxels[x][y][z]
 
-        if targetOcc > cellOccupancy then
-          occupancyVoxels[x][y][z] = targetOcc
-        end
+          if targetOcc > cellOccupancy then
+            occVoxels[x][y][z] = targetOcc
+          end
 
-        if targetOcc >= 0.1 and cellMaterial == Enum.Material.Air then
-          materialVoxels[x][y][z] = material
+          if targetOcc >= 0.1 and cellMaterial == Enum.Material.Air then
+            matVoxels[x][y][z] = material
+          end
         end
       end
     end
   end
 
-  workspace.Terrain:WriteVoxels(region, RESOLUTION, materialVoxels, occupancyVoxels)
+  workspace.Terrain:WriteVoxelChannels(region, RESOLUTION, {
+    SolidMaterial = matVoxels,
+    SolidOccupancy = occVoxels,
+    LiquidOccupancy = liquidVoxels,
+  })
 end
 
 function TerrainConverter:FillBall(material: Enum.Material, cframe: CFrame, radius: number, preserveTerrain: boolean?)
