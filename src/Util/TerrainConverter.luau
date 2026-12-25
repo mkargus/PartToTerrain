@@ -29,6 +29,10 @@ local function processVoxels(
 
         local targetOcc = getCellOccupancy(Vector3.new(cellX, cellY, cellZ))
 
+        if targetOcc <= 0 then
+          continue
+        end
+
         local cellMaterial = materialVoxels[x][y][z]
         local cellOccupancy = occupancyVoxels[x][y][z]
 
