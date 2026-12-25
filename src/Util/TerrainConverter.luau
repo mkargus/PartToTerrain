@@ -27,16 +27,16 @@ local function processVoxels(
       for z = 1, regionSize.Z do
         local cellZ = regionMin.Z + (z - 0.5) * RESOLUTION
 
-        local brushOcc = getCellOccupancy(Vector3.new(cellX, cellY, cellZ))
+        local targetOcc = getCellOccupancy(Vector3.new(cellX, cellY, cellZ))
 
         local cellMaterial = materialVoxels[x][y][z]
         local cellOccupancy = occupancyVoxels[x][y][z]
 
-        if brushOcc > cellOccupancy then
-          occupancyVoxels[x][y][z] = brushOcc
+        if targetOcc > cellOccupancy then
+          occupancyVoxels[x][y][z] = targetOcc
         end
 
-        if brushOcc >= 0.1 and cellMaterial == Enum.Material.Air then
+        if targetOcc >= 0.1 and cellMaterial == Enum.Material.Air then
           materialVoxels[x][y][z] = material
         end
       end
