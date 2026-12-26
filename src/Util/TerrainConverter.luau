@@ -16,6 +16,7 @@ type ReadVoxelChannelData = {
 }
 
 local RESOLUTION = Constants.VOXEL_RESOLUTION
+local MIN_OCC = 1 / 256
 local CHANNELS: { VoxelChannel } = { 'SolidMaterial', 'SolidOccupancy', 'LiquidOccupancy' }
 
 local TerrainConverter = {}
@@ -64,7 +65,7 @@ local function processVoxels(
             occVoxels[x][y][z] = targetOcc
           end
 
-          if targetOcc >= 0.1 and cellMaterial == Enum.Material.Air then
+          if targetOcc >= MIN_OCC and cellMaterial == Enum.Material.Air then
             matVoxels[x][y][z] = material
           end
         end
