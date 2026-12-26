@@ -121,9 +121,13 @@ function TerrainConverter:FillBlock(material: Enum.Material, cframe: CFrame, siz
     local distY = sizeCellsHalfOffset.Y - math.abs(offset.Y)
     local distZ = sizeCellsHalfOffset.Z - math.abs(offset.Z)
 
-    local factorX = math.max(0, math.min(distX, sizeCellClamped.X))
-    local factorY = math.max(0, math.min(distY, sizeCellClamped.Y))
-    local factorZ = math.max(0, math.min(distZ, sizeCellClamped.Z))
+    if distX <= 0 or distY <= 0 or distZ <= 0 then
+      return 0
+    end
+
+    local factorX = math.min(distX, sizeCellClamped.X)
+    local factorY = math.min(distY, sizeCellClamped.Y)
+    local factorZ = math.min(distZ, sizeCellClamped.Z)
 
     return math.min(factorX, factorY, factorZ)
   end)
