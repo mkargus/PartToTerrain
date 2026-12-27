@@ -99,6 +99,8 @@ local function MaterialGridItem(props: Props)
       Variant = props.Variant,
       Color = props.Color,
       Size = UDim2.fromScale(1, 1),
+      Shape = 'Sphere',
+      InitialDistance = 6,
     }),
 
     MaterialImage = shouldUseMaterialImage and React.createElement('ImageLabel', {
