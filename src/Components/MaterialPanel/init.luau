@@ -19,7 +19,7 @@ type Props = {
 local function MaterialPanel(props: Props)
   local theme = useTheme()
   local currentMaterial: Enum.Material, setCurrentMaterial = useStore('Material')
-  local searchTerm, setSearchTerm = useStore('SearchTerm')
+  local searchTerm, setSearchTerm = React.useState('')
 
   local filteredMaterials = React.useMemo(function()
     local results = {}

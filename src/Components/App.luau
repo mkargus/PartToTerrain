@@ -12,13 +12,12 @@ local UpdateNotice = require(Plugin.Components.UpdateNotice)
 local MaterialPanel = require(Plugin.Components.MaterialPanel)
 local SettingsPanel = require(Plugin.Components.SettingsPanel)
 
-local useStore = require(Plugin.Hooks.useStore)
 local useTheme = require(Plugin.Contexts.StudioTheme).useTheme
 
 local function App()
   local nextOrder = createNextOrder()
   local theme = useTheme()
-  local selectedPanel: string, setSelectedPanel = useStore('Panel')
+  local selectedPanel, setSelectedPanel = React.useState('Materials')
 
   return React.createElement('Frame', {
     BackgroundColor3 = theme:GetColor(Enum.StudioStyleGuideColor.MainBackground),
