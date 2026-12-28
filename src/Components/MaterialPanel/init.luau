@@ -1,15 +1,16 @@
 local Plugin = script.Parent.Parent
 
 local React = require(Plugin.Packages.React)
+local CharmReact = require(Plugin.Packages.CharmReact)
 
 local Constants = require(Plugin.Util.Constants)
 local Localization = require(Plugin.Util.Localization)
+local TerrainInterface = require(Plugin.Util.TerrainInterface)
 
 local MaterialGridItem = require(script.MaterialGridItem)
 local ScrollingFrame = require(Plugin.Components.ScrollingFrame)
 local Search = require(Plugin.Components.Search)
 
-local useStore = require(Plugin.Hooks.useStore)
 local useTheme = require(Plugin.Contexts.StudioTheme).useTheme
 
 type Props = {
@@ -18,7 +19,7 @@ type Props = {
 
 local function MaterialPanel(props: Props)
   local theme = useTheme()
-  local currentMaterial: Enum.Material, setCurrentMaterial = useStore('Material')
+  local currentMaterial = CharmReact.useSignalState(TerrainInterface.getCurrentMaterial, {})
   local searchTerm, setSearchTerm = React.useState('')
 
   local filteredMaterials = React.useMemo(function()
@@ -44,7 +45,7 @@ local function MaterialPanel(props: Props)
         Color = Constants.MATERIAL_COLORS[material],
         IsSelected = currentMaterial == material,
         OnClick = function()
-          setCurrentMaterial(material)
+          TerrainInterface.setCurrentMaterial(material)
         end,
       })
     end

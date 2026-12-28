@@ -10,7 +10,7 @@ local Util = Plugin.Util
 local Constants = require(Util.Constants)
 local Localization = require(Util.Localization)
 local Settings = require(Util.Settings)
-local Store = require(Util.Store)
+local TerrainInterface = require(Util.TerrainInterface)
 local TerrainUtil = require(Util.TerrainUtil)
 
 local ConvertError = require(Plugin.Enums.ConvertError)
@@ -29,7 +29,6 @@ local ERROR_CODE_MESSAGES = {
 }
 
 local raycastParams = RaycastParams.new()
-raycastParams.IgnoreWater = true
 
 local PluginApp = React.PureComponent:extend('PluginApp')
 
@@ -90,7 +89,7 @@ function PluginApp:init()
     -- Adds in Terrain Editor's shortcut to select material.
     if UserInputService:IsKeyDown(Enum.KeyCode.LeftAlt) or UserInputService:IsKeyDown(Enum.KeyCode.RightAlt) then
       if obj:IsA('Terrain') then
-        Store:Set('Material', results.Material)
+        TerrainInterface.setCurrentMaterial(results.Material)
       end
       return
     end
@@ -104,7 +103,7 @@ function PluginApp:init()
     end
 
     local shape, cframe, size = TerrainUtil:GetPartInfo(obj)
-    local material = Store:Get('Material')
+    local material = TerrainInterface.getCurrentMaterial()
     local preserveTerrain = Settings:Get('PreserveTerrain')
 
     local chRecording = ChangeHistoryService:TryBeginRecording('PartToTerrain')

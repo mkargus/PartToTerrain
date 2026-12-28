@@ -16,7 +16,7 @@ Constants.OUTLINE_COLOR_ERROR = Color3.fromRGB(211, 47, 47)
 -- Update Checking
 ----------------------------------------
 Constants.IS_DEV_CHANNEL = true
-Constants.VERSION = '2025.06.01'
+Constants.VERSION = '2026.12.26'
 Constants.UPDATE_CHECKER_ID = 261634767
 Constants.DEV_UPDATE_CHECKER_ID = 4685764627
 
@@ -24,7 +24,7 @@ Constants.DEV_UPDATE_CHECKER_ID = 4685764627
 -- Material related
 ----------------------------------------
 Constants.MATERIAL_GRID_PADDING = UDim2.fromOffset(3, 3)
-Constants.MATERIAL_GRID_SIZE = UDim2.fromOffset(55, 55)
+Constants.MATERIAL_GRID_SIZE = UDim2.fromOffset(80, 80)
 
 Constants.MATERIALS = {
   Enum.Material.Air,
