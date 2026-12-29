@@ -13,20 +13,11 @@ local Settings = require(Util.Settings)
 local TerrainInterface = require(Util.TerrainInterface)
 local TerrainUtil = require(Util.TerrainUtil)
 
-local ConvertError = require(Plugin.Enums.ConvertError)
-
 local Components = Plugin.Components
 local App = require(Components.App)
 local Outline = require(Components.Outline)
 local Tooltip = require(Components.Tooltip)
 local StudioWidget = require(Components.StudioWidget)
-
-local ERROR_CODE_MESSAGES = {
-  [ConvertError.RegionTooLarge] = Localization('ErrorCode.RegionTooLarge'),
-  [ConvertError.UnknownShape] = Localization('ErrorCode.UnknownShape'),
-  [ConvertError.InvalidSize] = Localization('ErrorCode.InvalidSize'),
-  [ConvertError.UnknownError] = Localization('ErrorCode.UnknownError'),
-}
 
 local raycastParams = RaycastParams.new()
 
@@ -102,22 +93,7 @@ function PluginApp:init()
       return
     end
 
-    local shape, cframe, size = TerrainUtil:GetPartInfo(obj)
-    local material = TerrainInterface.getCurrentMaterial()
-    local preserveTerrain = Settings:Get('PreserveTerrain')
-
-    local chRecording = ChangeHistoryService:TryBeginRecording('PartToTerrain')
-    local success, errorCode = TerrainUtil:ConvertToTerrain(shape, material, cframe, size, preserveTerrain)
-
-    if success then
-      if Settings:Get('DeletePart') then
-        obj.Parent = nil
-      end
-      ChangeHistoryService:FinishRecording(chRecording, Enum.FinishRecordingOperation.Commit)
-    else
-      ChangeHistoryService:FinishRecording(chRecording, Enum.FinishRecordingOperation.Cancel)
-      warn('[Part to Terrain]', ERROR_CODE_MESSAGES[errorCode] or errorCode)
-    end
+    TerrainInterface.convertToTerrain(obj)
   end)
 end
 
