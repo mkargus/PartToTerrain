@@ -5,16 +5,16 @@ Plugin.Version,Version {1},版本 {1},버전 {1},バージョン {1},Versión {1
 Plugin.Search,Search,搜索,검색,サーチ,Buscar,Pesquisar,Rechercher,Cerca,搜尋,Suchen,Tìm Kiếm
 Button.Materials,Materials,物料,기재,材料,Materiales,Materiais,Matériel,Materiale,材質,Materialen,Vật Liệu
 Button.Settings,Settings,设置,설정,設定,Config,Config,Paramètres,Impostazioni,設定,Einstellungen,Cài Đặt
-Settings.DeletePart,Delete part when converted,,,,,,,,,,
+Settings.DeletePart,Delete Part when converted,,,,,,,,,,
 Settings.DeletePartDesc,Deletes the part after being converted to Terrain.,,,,,,,,,,
-Settings.EnabledSelectionBox,Highlight part on hover,,,,,,,,,,
+Settings.EnabledSelectionBox,Highlight Part on Hover,,,,,,,,,,
 Settings.EnabledSelectionBoxDesc,Highlight the part when the mouse is hovers over the part.,,,,,,,,,,
-Settings.IgnoreLockedParts,Ignore locked parts,,,,,,,,,,
-Settings.IgnoreLockedPartsDesc,Parts with their Locked property set to true will not be converted.,,,,,,,,,,
-Settings.PreserveTerrain,Preserve existing Terrain,,,,,,,,,,
-Settings.PreserveTerrainDesc,Existing terrain will not be overwritten.<br/><b>NOTE:</b> Air will delete terrain regardless of setting.,,,,,,,,,,
+Settings.IgnoreLockedParts,Ignore Locked Parts,,,,,,,,,,
+Settings.IgnoreLockedPartsDesc,Locked parts won't be converted.,,,,,,,,,,
+Settings.PreserveTerrain,Preserve Existing Terrain,,,,,,,,,,
+Settings.PreserveTerrainDesc,Existing terrain won't be overwritten.<br/><b>Note:</b> Air always deletes terrain.,,,,,,,,,,
 Settings.IgnoreInvisibleParts,Ignore Invisible Parts,,,,,,,,,,
-Settings.IgnoreInvisiblePartsDesc,Parts that are invisible will converted and will not be highlighted when hover,,,,,,,,,,
+Settings.IgnoreInvisiblePartsDesc,Invisible parts won't be converted or highlighted on hover.,,,,,,,,,,
 Notice.Outdated,A new update is available!,,,,,,,,,,
 Notice.NoResultsFound,No results found,未找到结果,결과 없음,結果が見つかりませんでした,No se encontraron resultados,Nenhum resultado encontrado,Pas de résultats trouvés,Nessun risultato trovato,找不到結果,Keine Ergebnisse gefunden,Không tìm thấy kết quả
 Materials.Air,Air,天空,공기,空気,Aire,Ar,Air,Aria,空氣,Luft,Không Khí
@@ -40,7 +40,7 @@ Materials.Slate,Slate,石板,슬레이트,スレート,Pizarra,Ardósia,Ardoise,
 Materials.Snow,Snow,雪,눈,雪,Nieve,Neve,Neige,Neve,雪,Schnee,Tuyết
 Materials.Water,Water,水域,물,水,Agua,Água,Eau,Acqua,水域,Wasser,Nước
 Materials.WoodPlanks,Wood Planks,木板,나무 판자,木の板,Tablones de madera,Tábuas,Planches de bois,Assi di legno,木板,Holzbohlen,Ván Gỗ
-ErrorCode.RegionTooLarge,"The part size is too large to convert. Try making the part smaller or check the Preserve Terrain settings.",,,,,,,,,,
-ErrorCode.UnknownShape,"The shape you're trying to convert is invalid.",,,,,,,,,,
-ErrorCode.InvalidSize,"The part's size is invalid. Check to see if the part has any meshes and check it's Scale value.",,,,,,,,,,
-ErrorCode.UnknownError,"An error has occurred, use the trace above to see the error.",,,,,,,,,,
+ErrorCode.RegionTooLarge,Part too large to convert. Reduce its size or check Preserve Terrain settings.,,,,,,,,,,
+ErrorCode.UnknownShape,Invalid shape. Unable to convert.,,,,,,,,,,
+ErrorCode.InvalidSize,Invalid part size. Check that the part has meshes and a valid scale.,,,,,,,,,,
+ErrorCode.UnknownError,An error occurred. See the trace from output for details.,,,,,,,,,,

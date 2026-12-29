@@ -1,31 +1,33 @@
 local StudioService = game:GetService('StudioService')
 
-local Table = script.LocalizationTable
+local LocalizationTable = script.LocalizationTable
 local LocaleId = StudioService.StudioLocaleId
-local Translator
+
+local Translator = LocalizationTable:GetTranslator(LocaleId)
 local FallbackTranslator
 
-Translator = Table:GetTranslator(LocaleId)
 if LocaleId ~= 'en_US' then
-  FallbackTranslator = Table:GetTranslator('en_US')
+  FallbackTranslator = LocalizationTable:GetTranslator('en_US')
 end
 
-local function Localization(id: string, args: { any }?): string
-  local returnValue
-  local success = pcall(function()
-    returnValue = Translator:FormatByKey(id, args)
+local function tryTranslate(translator: Translator?, key: string, args: { any }?): string?
+  if not translator then
+    return nil
+  end
+
+  local success, results = pcall(function()
+    return translator:FormatByKey(key, args)
   end)
-  if not success and FallbackTranslator or returnValue == '' then
-    pcall(function()
-      returnValue = FallbackTranslator:FormatByKey(id, args)
-    end)
+
+  if success and results ~= '' then
+    return results
   end
 
-  if not returnValue then
-    return id
-  end
+  return nil
+end
 
-  return returnValue
+local function Localization(key: string, args: { any }?): string
+  return tryTranslate(Translator, key, args) or tryTranslate(FallbackTranslator, key, args) or key
 end
 
 return Localization
